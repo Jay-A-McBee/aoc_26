@@ -1,4 +1,4 @@
-const input = `387
+387
 942
 945
 912
@@ -1958,19 +1958,4 @@ const input = `387
 677
 977
 508
-941`.split('\n');
-
-const countInstances = (values: string[]) => {
-  const seen: Record<string, number> = {};
-
-  values.forEach((v) => {
-    seen[v] = (seen[v] || 0) + 1;
-  });
-
-  return Object.entries(seen)
-    .sort((a, b) => a[1] - b[1])
-    .slice(0, 3)
-    .reduce((acc, val) => (acc *= parseInt(val[0], 10)), 1);
-};
-
-console.log(countInstances(input));
+941

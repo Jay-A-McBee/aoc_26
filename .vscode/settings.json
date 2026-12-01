@@ -1,0 +1,3 @@
+{
+  "rust-analyzer.linkedProjects": ["rust_impl/day-1/Cargo.toml"]
+}
