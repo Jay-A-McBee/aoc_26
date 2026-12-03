@@ -57,6 +57,7 @@ const maxDistance = Object.entries(waypointCount)
     const prevToCurrent = idx - prev;
 
     // gnarly :(
+    // I could probably replace the do/while above with this lovely bit of code.
     const distanceBetween =
       prevToCurrent == 0
         ? 6
