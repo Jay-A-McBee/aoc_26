@@ -55,6 +55,8 @@ const maxDistance = Object.entries(waypointCount)
   .reduce((acc, [ch, count]) => {
     const idx = WAYPOINTS.indexOf(ch);
     const prevToCurrent = idx - prev;
+
+    // gnarly :(
     const distanceBetween =
       prevToCurrent == 0
         ? 6
@@ -62,6 +64,7 @@ const maxDistance = Object.entries(waypointCount)
           ? 6 - Math.abs(prevToCurrent)
           : prevToCurrent;
 
+    // subtract 1 from count to account for the initial arrival from prev to current
     acc += (count - 1) * 6 + distanceBetween;
     prev = idx;
     return acc;
