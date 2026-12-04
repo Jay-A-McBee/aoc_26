@@ -14,14 +14,14 @@ let squareCount = 0;
 const treeCoords: Set<number>[] = [];
 
 for (let i = 0; i < grid.length; i++) {
-  let visited = [];
+  let treesInRow = [];
   const row = grid[i];
 
   for (let j = 0; j < row.length; j++) {
     const ch = row[j];
 
     if (isTree(ch)) {
-      visited.forEach((idx) => {
+      treesInRow.forEach((idx) => {
         const gap = j - idx;
 
         const equidistantRow = grid[i + gap];
@@ -35,11 +35,11 @@ for (let i = 0; i < grid.length; i++) {
         }
       });
 
-      visited.push(j);
+      treesInRow.push(j);
     }
   }
 
-  treeCoords.push(new Set(visited));
+  treeCoords.push(new Set(treesInRow));
 }
 
 console.log('part 1', squareCount);
