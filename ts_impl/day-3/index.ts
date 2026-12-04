@@ -52,10 +52,10 @@ for (let i = 0; i < treeCoords.length; i++) {
   for (let j = i + 1; j < treeCoords.length; j++) {
     const nextRow = j;
     const nextTrees = treeCoords[j];
+    const rowGap = nextRow - row;
 
     trees.forEach((columnA) => {
       nextTrees.forEach((columnB) => {
-        const rowGap = nextRow - row;
         const columnGap = columnB - columnA;
 
         const cornerARow = nextRow + columnGap;
