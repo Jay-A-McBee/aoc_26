@@ -67,8 +67,8 @@ for (let i = 0; i < allTrees.length; i++) {
         const cornerARow = nextRow + columnGap;
         const cornerAIdx = columnB - rowGap;
 
-        const cornerBRow = cornerARow - rowGap;
-        const cornerBIdx = cornerAIdx - columnGap;
+        const cornerBRow = row + columnGap;
+        const cornerBIdx = columnA - rowGap;
 
         const rowA = treeCoords[cornerARow];
         const rowB = treeCoords[cornerBRow];
