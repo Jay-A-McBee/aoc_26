@@ -11,7 +11,7 @@ const isTree = (ch: string) => ch === '#';
 
 let squareCount = 0;
 
-const treeCoords: Record<string, Set<number>> = {};
+const treeCoords: Set<number>[] = [];
 
 for (let i = 0; i < grid.length; i++) {
   let visited = [];
@@ -21,43 +21,37 @@ for (let i = 0; i < grid.length; i++) {
     const ch = row[j];
 
     if (isTree(ch)) {
-      if (!visited.length) {
-        visited.push(j);
-      } else {
-        visited.forEach((idx) => {
-          const gap = j - idx;
+      visited.forEach((idx) => {
+        const gap = j - idx;
 
-          const equidistantRow = grid[i + gap];
+        const equidistantRow = grid[i + gap];
 
-          if (
-            equidistantRow &&
-            isTree(equidistantRow[idx]) &&
-            isTree(equidistantRow[j])
-          ) {
-            squareCount += 1;
-          }
-        });
+        if (
+          equidistantRow &&
+          isTree(equidistantRow[idx]) &&
+          isTree(equidistantRow[j])
+        ) {
+          squareCount += 1;
+        }
+      });
 
-        visited.push(j);
-      }
+      visited.push(j);
     }
   }
 
-  treeCoords[i] = new Set(visited);
+  treeCoords.push(new Set(visited));
 }
 
 console.log('part 1', squareCount);
 
-const allTrees: [number, Set<number>][] = Object.entries(treeCoords).map(
-  ([k, v]) => [parseInt(k, 10), v]
-);
-
 // This will double count a square; hence the divide by 2.
-for (let i = 0; i < allTrees.length; i++) {
-  const [row, trees] = allTrees[i];
+for (let i = 0; i < treeCoords.length; i++) {
+  const row = i;
+  const trees = treeCoords[i];
 
-  for (let j = i + 1; j < allTrees.length; j++) {
-    const [nextRow, nextTrees] = allTrees[j];
+  for (let j = i + 1; j < treeCoords.length; j++) {
+    const nextRow = j;
+    const nextTrees = treeCoords[j];
 
     trees.forEach((columnA) => {
       nextTrees.forEach((columnB) => {
