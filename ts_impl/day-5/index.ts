@@ -124,9 +124,6 @@ const genPerms = (incoming: string[]): string[] => {
 };
 
 const processOps = (ops: string[]) => {
-  let remove: number[] = [];
-  const preLength = numberSet.size;
-
   ops.forEach((op, idx) => {
     let total = 0;
 
@@ -139,22 +136,9 @@ const processOps = (ops: string[]) => {
 
       total = int ? op(total, int) : op(total);
 
-      if (total / 1_000 >= 10) {
-        console.log('removing', idx);
-        remove.push(idx);
-        break;
-      }
-
       numberSet.add(total);
     }
   });
-
-  if (preLength === numberSet.size) {
-    return [];
-  }
-
-  remove.forEach((idx) => ops.splice(idx, 1));
-
   return ops;
 };
 
@@ -178,10 +162,10 @@ const checkFound = (found: Set<number> | number[]) => {
   numberSet.forEach((distinct) => {
     input.forEach((baseOp) => {
       const { int, op } = parseExpression(baseOp);
-      const candidate = int ? op(distinct, int) : op(distinct);
+      const result = int ? op(distinct, int) : op(distinct);
 
-      if (candidate <= 9999 && !numberSet.has(candidate)) {
-        keep.push(candidate);
+      if (result <= 9999 && !numberSet.has(result)) {
+        keep.push(result);
       }
     });
   });
@@ -192,9 +176,9 @@ const checkFound = (found: Set<number> | number[]) => {
 let currentFound: number[] = [...numberSet];
 
 while (currentFound.length) {
-  const found = checkFound(currentFound);
-  numberSet = new Set([...numberSet, ...found]);
-  currentFound = found;
+  const newDistinct = checkFound(currentFound);
+  numberSet = new Set([...numberSet, ...newDistinct]);
+  currentFound = newDistinct;
 }
 
 console.log(
